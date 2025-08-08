@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Keyboard Synthesizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎹 Virtual Keyboard Synthesizer</h1>
+            <p class="subtitle">Click or use your keyboard to play</p>
+        </header>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="instrument-select">Instrument:</label>
+                <select id="instrument-select">
+                    <option value="acoustic_grand_piano">Acoustic Grand Piano</option>
+                    <option value="electric_piano_1">Electric Piano</option>
+                    <option value="marimba">Marimba</option>
+                    <option value="xylophone">Xylophone</option>
+                    <option value="vibraphone">Vibraphone</option>
+                    <option value="acoustic_guitar_nylon">Acoustic Guitar (Nylon)</option>
+                    <option value="electric_guitar_clean">Electric Guitar (Clean)</option>
+                    <option value="violin">Violin</option>
+                    <option value="cello">Cello</option>
+                    <option value="trumpet">Trumpet</option>
+                    <option value="trombone">Trombone</option>
+                    <option value="saxophone">Saxophone</option>
+                    <option value="flute">Flute</option>
+                    <option value="clarinet">Clarinet</option>
+                    <option value="organ">Church Organ</option>
+                    <option value="synth_lead">Synth Lead</option>
+                    <option value="synth_pad">Synth Pad</option>
+                    <option value="choir_aahs">Choir Aahs</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="special-instruments">Special Instruments:</label>
+                <select id="special-instruments">
+                    <option value="none">None</option>
+                    <option value="splendid-piano">Splendid Grand Piano</option>
+                    <option value="electric-cp80">Electric Piano CP80</option>
+                    <option value="electric-pianet">Electric Pianet T</option>
+                    <option value="electric-wurlitzer">Wurlitzer EP200</option>
+                    <option value="mellotron-choir">Mellotron Choir</option>
+                    <option value="mellotron-strings">Mellotron Strings</option>
+                    <option value="mellotron-flute">Mellotron Flute</option>
+                    <option value="mallet-glockenspiel">Glockenspiel</option>
+                    <option value="mallet-xylophone">Concert Xylophone</option>
+                    <option value="mallet-vibraphone">Concert Vibraphone</option>
+                    <option value="drums-808">TR-808 Drums</option>
+                    <option value="drums-909">TR-909 Drums</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="volume-slider">Volume:</label>
+                <input type="range" id="volume-slider" min="0" max="100" value="70">
+                <span id="volume-value">70</span>
+            </div>
+
+            <div class="control-group">
+                <label for="reverb-slider">Reverb:</label>
+                <input type="range" id="reverb-slider" min="0" max="100" value="20">
+                <span id="reverb-value">20</span>
+            </div>
+
+            <div class="control-group">
+                <label for="octave-select">Octave:</label>
+                <select id="octave-select">
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4" selected>4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <button id="sustain-toggle" class="toggle-btn">Sustain: OFF</button>
+            </div>
+        </div>
+
+        <div class="drum-pads" id="drum-pads" style="display: none;">
+            <div class="drum-pad" data-drum="kick">
+                <span class="drum-label">Kick</span>
+                <span class="drum-key">1</span>
+            </div>
+            <div class="drum-pad" data-drum="snare">
+                <span class="drum-label">Snare</span>
+                <span class="drum-key">2</span>
+            </div>
+            <div class="drum-pad" data-drum="hihat">
+                <span class="drum-label">Hi-Hat</span>
+                <span class="drum-key">3</span>
+            </div>
+            <div class="drum-pad" data-drum="openhat">
+                <span class="drum-label">Open Hat</span>
+                <span class="drum-key">4</span>
+            </div>
+            <div class="drum-pad" data-drum="clap">
+                <span class="drum-label">Clap</span>
+                <span class="drum-key">5</span>
+            </div>
+            <div class="drum-pad" data-drum="crash">
+                <span class="drum-label">Crash</span>
+                <span class="drum-key">6</span>
+            </div>
+            <div class="drum-pad" data-drum="ride">
+                <span class="drum-label">Ride</span>
+                <span class="drum-key">7</span>
+            </div>
+            <div class="drum-pad" data-drum="tom">
+                <span class="drum-label">Tom</span>
+                <span class="drum-key">8</span>
+            </div>
+        </div>
+
+        <div class="keyboard" id="keyboard">
+            <!-- White keys -->
+            <div class="key white" data-note="C" data-key="a">
+                <span class="note-label">C</span>
+                <span class="key-label">A</span>
+            </div>
+            <div class="key white" data-note="D" data-key="s">
+                <span class="note-label">D</span>
+                <span class="key-label">S</span>
+            </div>
+            <div class="key white" data-note="E" data-key="d">
+                <span class="note-label">E</span>
+                <span class="key-label">D</span>
+            </div>
+            <div class="key white" data-note="F" data-key="f">
+                <span class="note-label">F</span>
+                <span class="key-label">F</span>
+            </div>
+            <div class="key white" data-note="G" data-key="g">
+                <span class="note-label">G</span>
+                <span class="key-label">G</span>
+            </div>
+            <div class="key white" data-note="A" data-key="h">
+                <span class="note-label">A</span>
+                <span class="key-label">H</span>
+            </div>
+            <div class="key white" data-note="B" data-key="j">
+                <span class="note-label">B</span>
+                <span class="key-label">J</span>
+            </div>
+            <div class="key white" data-note="C" data-octave-up="true" data-key="k">
+                <span class="note-label">C</span>
+                <span class="key-label">K</span>
+            </div>
+
+            <!-- Black keys -->
+            <div class="key black" data-note="C#" data-key="w">
+                <span class="note-label">C#</span>
+                <span class="key-label">W</span>
+            </div>
+            <div class="key black" data-note="D#" data-key="e">
+                <span class="note-label">D#</span>
+                <span class="key-label">E</span>
+            </div>
+            <div class="key black" data-note="F#" data-key="t">
+                <span class="note-label">F#</span>
+                <span class="key-label">T</span>
+            </div>
+            <div class="key black" data-note="G#" data-key="y">
+                <span class="note-label">G#</span>
+                <span class="key-label">Y</span>
+            </div>
+            <div class="key black" data-note="A#" data-key="u">
+                <span class="note-label">A#</span>
+                <span class="key-label">U</span>
+            </div>
+        </div>
+
+        <div class="info">
+            <p>🎵 Use your computer keyboard or click/tap the keys to play</p>
+            <p>⌨️ Keys: A-K for white keys, W-U for black keys</p>
+            <p>🎛️ Number keys 1-8 for drum pads when drums are selected</p>
+        </div>
+
+        <div class="loading-indicator" id="loading">
+            <div class="spinner"></div>
+            <p>Loading instrument...</p>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

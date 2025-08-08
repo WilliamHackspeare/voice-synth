@@ -1,0 +1,25 @@
+{
+  "name": "virtual-keyboard-synthesizer",
+  "version": "1.0.0",
+  "description": "A virtual keyboard voice synthesizer with multiple instruments using smplr library",
+  "main": "app.js",
+  "type": "module",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx serve . -p 3000"
+  },
+  "keywords": [
+    "synthesizer",
+    "virtual-keyboard",
+    "music",
+    "web-audio",
+    "smplr",
+    "instruments"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "serve": "^14.2.0"
+  },
+  "dependencies": {}
+}
